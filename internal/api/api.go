@@ -206,8 +206,8 @@ func (s *Server) requireBearer(next http.HandlerFunc) http.HandlerFunc {
 			writeError(w, http.StatusUnauthorized, "unauthorized")
 			return
 		}
-		token, ok := strings.CutPrefix(authorization[0], "Bearer ")
-		if !ok {
+		scheme, token, ok := strings.Cut(authorization[0], " ")
+		if !ok || !strings.EqualFold(scheme, "Bearer") {
 			writeError(w, http.StatusBadRequest,
 				"Authorization header must be Bearer authentication")
 			return
